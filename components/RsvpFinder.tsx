@@ -1,20 +1,10 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import type { GuestEntry } from "@/lib/wedding";
+import { firstName, nameParts, type GuestEntry } from "@/lib/wedding";
+export { firstName };
 
 const MIN = 1;
 const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, "").length;
-/** Titles before a name ("Mrs.", "Brgy. Capt.", "Atty."…) — skipped for the first name and the initials. */
-const TITLE = /^(mr|mrs|ms|miss|mx|dr|dra|engr|atty|arch|hon|rev|fr|sr|sis|bro|ptr|pastor|brgy|kgd|kag|capt|col|gen|maj|lt|sgt|prof|sir|madam|ma'?am|mayor|gov|judge|the)\.?$/i;
-const nameParts = (name: string) => {
-  const p = name.trim().split(/\s+/).filter(Boolean);
-  let i = 0;
-  // titles, then "Ma." (short for Maria, as in "Ma. Leonora"): greet by the name that follows
-  while (i < p.length - 1 && (TITLE.test(p[i]) || /^ma\.$/i.test(p[i]))) i++;
-  return p.slice(i);
-};
-/** The first name, without any title: "Mrs. Margarita Victorio Bangsal" → "Margarita". */
-export const firstName = (name: string) => nameParts(name)[0] ?? name.trim();
 export const initials = (name: string) => {
   const p = nameParts(name);
   return ((p[0]?.[0] ?? "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();

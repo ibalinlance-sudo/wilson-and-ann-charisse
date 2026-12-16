@@ -37,7 +37,7 @@ export const defaultWedding = {
     title: "Wilson & Ann Charisse · January 5, 2027 · Passport to Marriage",
     description: "In God’s perfect plan, Wilson & Ann Charisse would love to celebrate their wedding with you on Tuesday, January 5, 2027 — 1:30 PM at Our Lady of Purification Parish Church, Binmaley, Pangasinan, with the reception to follow at Golden Rays View Hotel – B&T Seafoods Restaurant, Lingayen, Pangasinan. Open your passport and kindly RSVP.",
     // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/link-preview.jpg)
-    image: "/og/passport-preview.jpg",
+    image: "/og/wedding-preview.jpg", // 1200×630 JPEG made from og/newLinkPreview.png (a new name, so apps fetch it fresh)
     imageWidth: 1200, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
     imageHeight: 630,
   },
@@ -462,3 +462,15 @@ export function mergeContent<T>(base: T, saved: unknown): T {
   }
   return (saved === undefined || saved === null ? base : saved) as T;
 }
+
+/** Titles before a name ("Mrs.", "Brgy. Capt.", "Atty."…) — skipped for the first name and the initials. */
+const TITLE = /^(mr|mrs|ms|miss|mx|dr|dra|engr|atty|arch|hon|rev|fr|sr|sis|bro|ptr|pastor|brgy|kgd|kag|capt|col|gen|maj|lt|sgt|prof|sir|madam|ma'?am|mayor|gov|judge|the)\.?$/i;
+export const nameParts = (name: string) => {
+  const p = name.trim().split(/\s+/).filter(Boolean);
+  let i = 0;
+  // titles, then "Ma." (short for Maria, as in "Ma. Leonora"): greet by the name that follows
+  while (i < p.length - 1 && (TITLE.test(p[i]) || /^ma\.$/i.test(p[i]))) i++;
+  return p.slice(i);
+};
+/** The first name, without any title: "Mrs. Margarita Victorio Bangsal" → "Margarita". */
+export const firstName = (name: string) => nameParts(name)[0] ?? name.trim();

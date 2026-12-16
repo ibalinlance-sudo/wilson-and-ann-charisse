@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { defaultWedding, findInvite, type Wedding } from "./wedding";
+import { defaultWedding, findInvite, firstName, type Wedding } from "./wedding";
 import { weekdayOf } from "./date";
 
 // Link previews need absolute URLs. Set NEXT_PUBLIC_SITE_URL to the live address (e.g. https://chanandpia.com);
@@ -10,7 +10,7 @@ export const siteUrl =
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
 const abs = (u: string) => new URL(u, siteUrl).toString();
 // earlier template defaults that dashboard saves may still hold: they mean "the default preview" now
-const LEGACY_IMAGES = new Set(["/og/save-the-date.jpg", "/og/link-preview.jpg"]);
+const LEGACY_IMAGES = new Set(["/og/save-the-date.jpg", "/og/link-preview.jpg", "/og/passport-preview.jpg"]);
 
 /** The link preview (Messenger, Viber, WhatsApp, Telegram, iMessage…) for the site, or for one guest's personal link. */
 export function shareMeta(w: Wedding, to?: string | null): Metadata {
@@ -19,7 +19,7 @@ export function shareMeta(w: Wedding, to?: string | null): Metadata {
   const img = chosen || defaultWedding.meta.image || w.photos.slots.hero.d || w.photos.slots.hero.m;
   const couple = `${w.groom} & ${w.bride}`;
   const invite = findInvite(w, to ?? null);
-  const nick = invite ? invite.nickname.trim() || invite.name.trim().split(/\s+/)[0] : "";
+  const nick = invite ? invite.nickname.trim() || firstName(invite.name) : "";
 
   // a personal link keeps the question a surprise: it only says there is one, just for them
   const title = invite ? `${nick}, ${couple} have a special question for you` : w.meta.title;
