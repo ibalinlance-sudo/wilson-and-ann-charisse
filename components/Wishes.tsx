@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useHiddenSections, useWedding } from "./WeddingProvider";
 import { openRsvp } from "./Rsvp";
 import Monogram from "./Monogram";
+import { Flights } from "./PassportIntro";
 
 type Wish = { id: string; name: string; message: string };
 type Tile = { kind: "photo"; src: string } | { kind: "wish"; wish: Wish };
@@ -136,6 +137,8 @@ export default function Wishes() {
         ))}
       </div>
       <div className="wishes-veil" aria-hidden />
+      {/* planes drawing dashed trails over the coral, behind the wishes */}
+      <Flights id="wish-trail" className="ppi-flights wishes-flights" only={[1, 2]} />
 
       <div className="wishes-inner">
         <header className="wishes-head">

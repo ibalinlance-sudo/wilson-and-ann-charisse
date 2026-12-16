@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
+import { firstName } from "./RsvpFinder";
 
 type Match = { name: string; table: string; guests: number };
 type Guest = Match & { mates: string[] };
@@ -132,7 +133,7 @@ export default function FindTable() {
           <div className="ft-result" aria-live="polite">
             <div className="ft-one">
               <span className="ft-seal" aria-hidden>{initials(guest.name)}</span>
-              <p className="ft-hello">Welcome, {guest.name.split(/\s+/)[0]}!</p>
+              <p className="ft-hello">Welcome, {firstName(guest.name)}!</p>
               <p className="ft-fullname">{guest.name}</p>
               {guest.table ? (
                 <>

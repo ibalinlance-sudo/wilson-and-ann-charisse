@@ -1,21 +1,21 @@
-// Colours of the opening envelope (dashboard → Opening → Envelope colors). The SVG artwork in components/IntroScene.tsx
-// is drawn from the palette built here; light and dark tones are derived from the chosen colours.
+// Colours of the opening screen (dashboard → Opening). The passport opening (components/PassportIntro.tsx) is drawn in CSS;
+// these envelope colours are kept for the dashboard but the passport no longer uses them.
 
 export const OPENING_COLORS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#e6d6bb" },
-  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#e3d3b8" },
-  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#f7f0e3" },
-  { key: "petal", label: "Liner flowers", hint: "Roses and leaves printed on the liner", def: "#b8754a" },
-  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#6f4e37" },
-  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#b8955f" },
+  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#f1e6d6" },
+  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#6e1a2c" },
+  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#f6eee4" },
+  { key: "petal", label: "Liner flowers", hint: "Roses and leaves printed on the liner", def: "#c98468" },
+  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#6e1a2c" },
+  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#7a1c30" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
 // Bouquets included with the site (public/decoration). Tall ones hang down the envelope's side automatically.
 export const BOUQUETS: [src: string, name: string, tall: boolean][] = [
-  ["/decoration/bottom-left.webp", "Terracotta lily & cream blossoms (left)", false],
-  ["/decoration/bottom-right.webp", "Champagne rose & cream blossoms (right)", false],
+  ["/decoration/bottom-left.webp", "Pampas, monstera & cream roses (left)", false],
+  ["/decoration/bottom-right.webp", "Pampas, monstera & cream roses (right)", false],
 ];
 /** The envelope's bouquet. Bouquets of the earlier template (no longer in public/decoration) that a dashboard save may still
  *  hold mean "the default" now, so the envelope never shows a missing picture. */

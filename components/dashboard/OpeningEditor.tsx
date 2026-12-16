@@ -7,7 +7,7 @@ import { Icon } from "./icons";
 type Up = (fn: (d: Wedding) => void) => void;
 type Opening = Wedding["opening"];
 const HEX = /^#[0-9a-f]{6}$/i;
-// collage prints that are polaroids (the only ones with a caption strip) — see IntroScene's `collage`
+// collage prints that are polaroids (the only ones with a caption strip) — see the old envelope collage
 const POLAROIDS = [0, 2, 4, 6, 7, 9, 11];
 
 

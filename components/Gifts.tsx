@@ -26,7 +26,7 @@ export default function Gifts() {
       <div className="container">
         <header className="reveal">
           <p className="gifts-script">With Gratitude</p>
-          <h2 className="title">Gift Suggestion</h2>
+          <h2 className="title">Gift Guide</h2>
           <div className="rule" />
         </header>
         <p className="gifts-intro reveal d1">{intro}</p>

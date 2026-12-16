@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useWedding, useHiddenSections } from "./WeddingProvider";
 import CoupleName from "./CoupleName";
+import { Flights } from "./PassportIntro";
 import { weddingDate, weekdayOf } from "@/lib/date";
 import { defaultWedding, type PhotoSlot } from "@/lib/wedding";
 
@@ -97,9 +98,11 @@ export default function Hero() {
         ))}
       </div>
       <div className="shade" />
+      {/* planes drawing dashed trails across the sky, as on the passport screen */}
+      <Flights id="hero-trail" className="ppi-flights hero-flights" />
 
       <div className="hero-inner">
-        <p className="hero-eyebrow">We&rsquo;re getting married!</p>
+        <p className="hero-eyebrow pp-cover">{wedding.passport.title}</p>
         <h1><CoupleName onDark /></h1>
 
         <p className="hero-date">{weekdayOf(wedding)}, {wedding.dateLabel}</p>

@@ -162,10 +162,10 @@ export default function Particles() {
     const scan = () => {
       document.querySelectorAll<HTMLElement>("main > section, main > div > section, footer").forEach((s) => {
         if (cleanups.has(s)) return;
-        // the hero's photo and the Entourage banner: golden sparkle over the picture
+        // the hero's photo: golden sparkle over the picture
         if (s.id === "home") { cleanups.set(s, attach(s, "dark", true)); return; }
-        const banner = s.id === "entourage" ? s.querySelector<HTMLElement>(":scope > .ent-hero") : null;
-        if (banner && !cleanups.has(banner)) cleanups.set(banner, attach(banner, "dark", true));
+        // the Entourage and the footer: no stars, sparkle or floating dots (the footer has its planes instead)
+        if (s.id === "entourage" || s.id === "footer") return;
         const t = tone(s);
         if (t) { cleanups.set(s, attach(s, t)); return; }
         // a photo banner on top (Dress Code, Where to Stay…): the plain part under it still gets its particles

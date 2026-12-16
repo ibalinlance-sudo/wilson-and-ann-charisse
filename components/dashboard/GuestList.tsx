@@ -27,8 +27,8 @@ export function Pax({ value, onChange, label }: { value: number; onChange: (n: n
 
 /**
  * Search mode: adding names to the RSVP guest list, right above the responses table (type one, or paste a list).
- * Editing and removing happen on each row of the table. The Entourage is listed and counted on its own: they
- * answer only through their personal invite, so they're never added here.
+ * Editing and removing happen on each row of the table. The Entourage is listed and counted on its own: they find
+ * themselves in the RSVP search with their role (already confirmed), so they're never added here.
  */
 export default function GuestTools({ items, onChange, onAdded, invites = [], customRoles = [] }: {
   items: GuestEntry[]; onChange: (v: GuestEntry[]) => void; onAdded?: (keys: string[]) => void; invites?: Invite[]; customRoles?: CustomRole[];
@@ -37,6 +37,13 @@ export default function GuestTools({ items, onChange, onAdded, invites = [], cus
   const [paste, setPaste] = useState("");
   const [draft, setDraft] = useState({ name: "", pax: 1 });
   const [addErr, setAddErr] = useState("");
+  const [bulk, setBulk] = useState(2);
+  // give every guest on the list the same number of seats (asks first: it replaces each guest's own number)
+  const setEveryone = () => {
+    if (!list.length) return;
+    if (!window.confirm(`Give all ${list.length} guests ${bulk} ${bulk === 1 ? "seat" : "seats"} each? This replaces the seats set on each row.`)) return;
+    onChange(list.map((g) => ({ ...g, pax: bulk })));
+  };
   const nameInput = useRef<HTMLInputElement>(null);
 
   const list = useMemo(() => items.filter((g) => g.name.trim()), [items]);
@@ -56,7 +63,7 @@ export default function GuestTools({ items, onChange, onAdded, invites = [], cus
     const name = draft.name.trim().replace(/\s+/g, " ");
     if (!name) { setAddErr("Type a name first."); return; }
     if (keys.has(slugify(name))) { setAddErr(`“${name}” is already on the list.`); return; }
-    if (entKeys.has(slugify(name))) { setAddErr(`“${name}” is in the Entourage: they're already counted and reply through their personal invite.`); return; }
+    if (entKeys.has(slugify(name))) { setAddErr(`“${name}” is in the Entourage: they're already counted, and find themselves in the RSVP search with their role.`); return; }
     addMany([{ name, pax: draft.pax }]);
     setDraft({ name: "", pax: 1 }); setAddErr("");
     nameInput.current?.focus();
@@ -77,6 +84,13 @@ export default function GuestTools({ items, onChange, onAdded, invites = [], cus
 
       <div className="gl-bar">
         <button type="button" className={`gl-tab ${panel === "paste" ? "on" : ""}`} onClick={() => setPanel(panel === "paste" ? null : "paste")}>Paste a list</button>
+        {list.length > 0 && (
+          <span className="gl-bulk">
+            <span>Set everyone to</span>
+            <Pax value={bulk} onChange={setBulk} label="Seats for every guest" />
+            <button type="button" className="db-btn" onClick={setEveryone}>Apply</button>
+          </span>
+        )}
         <span className="gl-count">Guest list: {list.length} {list.length === 1 ? "name" : "names"} · <b>{totalPax}</b> seats</span>
       </div>
 

@@ -1015,3 +1015,13 @@
   .db-fold > summary { padding: 12px; }
   .db-fold-body { padding: 2px 12px 12px; }
 }
+
+/* RSVP settings: max guests as one-tap chips; "set everyone" seats in the guest list bar */
+.db-pax-chips { display: flex; flex-wrap: wrap; width: fit-content; max-width: 100%; margin: 6px 0 4px; }
+.db-pax-chips button { min-width: 42px; padding: 9px 0; text-align: center; font-variant-numeric: tabular-nums; }
+.db-pax-chips button + button { border-left: 1px solid var(--db-line); }
+.db-label-note { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--db-soft); }
+.db-rsvp-seats { margin-top: 4px; }
+.gl-bulk { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--db-soft); }
+.gl-bulk .db-btn { padding: 6px 12px; }
+@media (max-width: 560px) { .db-pax-chips button { min-width: 0; flex: 1 0 18%; } .gl-bulk { width: 100%; } }

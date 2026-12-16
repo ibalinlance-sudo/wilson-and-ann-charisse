@@ -8,6 +8,7 @@ import Monogram from "./Monogram";
 import { IconCopy, IconCheck } from "./Icons";
 import { useToast, copyText } from "./useToast";
 import { resizeImage, blobToBase64 } from "./dashboard/upload";
+import { Flights } from "./PassportIntro";
 
 // while sending: how far along; when finished: what to tell the guest in the thank-you dialog
 type Progress = { at: number; total: number };
@@ -24,7 +25,7 @@ function qrPng(value: string, scale = 16) {
   c.width = c.height = size;
   const ctx = c.getContext("2d")!;
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, size, size);
-  ctx.fillStyle = "#8a6f47";
+  ctx.fillStyle = "#d1503a";
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) ctx.fillRect((k + pad) * scale, (r + pad) * scale, scale, scale);
   return c.toDataURL("image/png");
 }
@@ -158,6 +159,8 @@ export default function SnapShare() {
           </figure>
         ))}
         <div className="snap-shade" />
+        {/* planes drawing dashed trails across the coral, as on the passport screen */}
+        <Flights id="snap-trail" className="ppi-flights snap-flights" only={[0, 3]} />
         <div className="intro-linen" />
         <div className="intro-leak" />
       </div>

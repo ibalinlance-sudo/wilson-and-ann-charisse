@@ -1,5 +1,5 @@
 import { getContent } from "./content";
-import { slotOf, statusOf } from "./entourage";
+import { roleFor, slotOf, statusOf } from "./entourage";
 import { loadRows } from "./wishes";
 import { slugify, type GuestEntry, type Wedding } from "./wedding";
 
@@ -10,6 +10,19 @@ import { slugify, type GuestEntry, type Wedding } from "./wedding";
 /** Entourage members (personal invites with an entourage role): they reply only through their personal invite link. */
 export const entourageKeys = (content: Wedding) =>
   new Set((content.invites ?? []).filter((i) => i.name.trim() && slotOf(i.role, content.customRoles)).map((i) => slugify(i.name)));
+
+/** Entourage members who can RSVP through the search (all but those who declined their role): their place is already
+ *  confirmed, so the RSVP only lets them leave a message and open their personal invitation. */
+export function entourageEntries(content: Wedding): GuestEntry[] {
+  const out: GuestEntry[] = [];
+  for (const i of content.invites ?? []) {
+    const slot = i.name.trim() && slotOf(i.role, content.customRoles);
+    if (!slot || statusOf(i) === "declined") continue;
+    const slug = slugify(i.name);
+    out.push({ name: i.name.trim(), pax: 1, role: roleFor(slot, content) || "part of our Entourage", link: `/?to=${slug}` });
+  }
+  return out;
+}
 
 async function confirmedKeys(content: Wedding): Promise<Set<string>> {
   const out = new Set<string>();
@@ -86,7 +99,11 @@ export async function searchGuests(query: string): Promise<{ matches: GuestEntry
   const content = await getContent();
   const done = await confirmedKeys(content);
   const ent = entourageKeys(content);
-  const list = cleanGuestList(content.rsvp.guestList).filter((g) => !done.has(slugify(g.name)) && !ent.has(slugify(g.name)));
+  // guests who haven't confirmed yet, plus the entourage (always findable: they come up with their role)
+  const list = [
+    ...cleanGuestList(content.rsvp.guestList).filter((g) => !done.has(slugify(g.name)) && !ent.has(slugify(g.name))),
+    ...entourageEntries(content),
+  ];
   const matches = list.filter((g) => prefixMatch(q, g.name)).slice(0, 6);
   if (matches.length) return { matches, suggestions: [] };
   const suggestions = list

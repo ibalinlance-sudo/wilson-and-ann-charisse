@@ -5,54 +5,64 @@ import type { CustomFont, FontRole, Sizes } from "./theme";
 // ─────────────────────────────────────────────────────────────
 
 export const defaultWedding = {
-  // The couple's lettering reads "Aldrin and Cha": the site shows the groom first.
-  groom: "Aldrin",
-  bride: "Cha",
-  groomFull: "Aldrin L. Macaraig",
-  brideFull: "Charlles Irish M. Soriano",
-  monogram: ["A", "C"] as [string, string],
+  // "Passport to Marriage": the couple's lettering reads "Wilson and Ann Charisse": the site shows the groom first.
+  groom: "Wilson",
+  bride: "Ann Charisse",
+  groomFull: "Wilson Garcia Ferrer",
+  brideFull: "Ann Charisse Victorio Bangsal",
+  monogram: ["W", "A"] as [string, string],
   monogramImage: "/monogram/monogram-web.png", // shape-only PNG used as a CSS mask (made from monogram.png)
   // the couple's names as lettering (loader, envelope card, hero); "" = typed names instead (made from coupleName.png)
   nameImage: "/monogram/couple-name.webp",
   // white lettering for the dark loading screen and the hero photo (made from coupleName.png); "" = nameImage
   nameImageLight: "/monogram/couple-name-light.webp",
-  hashtag: "#AldrinAndCha2027", // the couple's wedding hashtag ("" hides it)
+  hashtag: "", // the couple's wedding hashtag ("" hides it)
+  // the printed passport's data page (components/Invitation.tsx)
+  passport: {
+    title: "Passport to Marriage",
+    photo: "/images/details/passport.webp", // the couple's passport photo (made from details/passport.png)
+    number: "W&A 01-05-27",
+    type: "Marriage",
+    arrival: "1:30 PM",
+    verse: "“I hold you in my heart, for we have shared God’s blessings.”",
+    verseRef: "Philippians 1:7",
+  },
 
-  // ISO date with Philippine timezone offset (+08:00) — ceremony at 4:00 PM, reception to follow
-  dateISO: "2027-03-19T16:00:00+08:00",
-  dateLabel: "March 19, 2027",
-  endISO: "2027-03-19T22:00:00+08:00", // after the reception (for search engines' event listing)
+  // ISO date with Philippine timezone offset (+08:00) — guests arrive at 1:30 PM, reception to follow
+  dateISO: "2027-01-05T13:30:00+08:00",
+  dateLabel: "January 5, 2027",
+  endISO: "2027-01-05T20:00:00+08:00", // after the reception (for search engines' event listing)
 
   meta: {
-    title: "Aldrin & Cha · March 19, 2027 · Wedding Invitation",
-    description: "Together with their families, Aldrin & Cha joyfully invite you to celebrate their wedding on Friday, March 19, 2027 — ceremony at 4:00 PM at St. Therese of the Child Jesus and the Holy Face Parish Church, Talisay, Lipa City, and reception to follow at Mountain Rock Resort, Talisay, Lipa City. Open your invitation and kindly RSVP.",
-    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/LinkPreview.png)
-    image: "/og/LinkPreview.png",
-    imageWidth: 1734, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
-    imageHeight: 907,
+    title: "Wilson & Ann Charisse · January 5, 2027 · Passport to Marriage",
+    description: "In God’s perfect plan, Wilson & Ann Charisse would love to celebrate their wedding with you on Tuesday, January 5, 2027 — 1:30 PM at Our Lady of Purification Parish Church, Binmaley, Pangasinan, with the reception to follow at Golden Rays View Hotel – B&T Seafoods Restaurant, Lingayen, Pangasinan. Open your passport and kindly RSVP.",
+    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (og/link-preview.jpg)
+    image: "/og/passport-preview.jpg",
+    imageWidth: 1200, // the real size of the picture above, sent with the preview so apps can lay it out before loading it
+    imageHeight: 630,
   },
 
   // Background music (loops after the envelope opens)
   music: "/audio/All%20My%20Life%20(1979)%20Instrumental%20Cover%20America.mp3",
 
-  // Ceremony at the parish church, reception at the resort (components/Venues.tsx shows them as two venues).
+  // Ceremony at the parish church, reception at the hotel (components/Venues.tsx shows them as two venues).
   ceremony: {
     label: "Ceremony",
-    name: "St. Therese of the Child Jesus and the Holy Face Parish Church",
-    address: "Santo Tomas–Lipa Rd, Talisay, Lipa City, 4217 Batangas",
-    time: "4:00 PM",
+    name: "Our Lady of Purification Parish Church",
+    address: "Binmaley, Pangasinan",
+    time: "1:30 PM",
     image: "ceremony",
-    images: ["/images/details/ceremony.webp"] as string[], // sepia pencil sketch of the church
-    mapUrl: "https://maps.app.goo.gl/xuGEEnXJcYrzfas86",
+    images: ["/images/details/ceremony.webp"] as string[],
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Purification+Parish+Church+Binmaley+Pangasinan",
   },
   reception: {
     label: "Reception",
-    name: "Mountain Rock Resort",
-    address: "Santo Tomas–Lipa Rd, Lipa City, Batangas",
+    name: "Golden Rays View Hotel – B&T Seafoods Restaurant",
+    address: "Lingayen, Pangasinan",
     time: "To follow",
     image: "reception",
-    images: ["/images/details/reception.webp"] as string[], // sepia pencil sketch of the resort
-    mapUrl: "https://maps.app.goo.gl/SBBFEEVKsKJs7g3s7",
+    images: ["/images/details/reception.webp"] as string[],
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Golden+Rays+View+Hotel+Lingayen+Pangasinan",
   },
 
   // Save the Date film (YouTube), shown right after the calendar. Paste any YouTube link in the dashboard.
@@ -67,138 +77,63 @@ export const defaultWedding = {
   // Love story timeline (after the video). Each chapter: when, title, text and a photo. Edit in the dashboard.
   loveStory: {
     eyebrow: "Our love story",
-    title: "Two Hearts, One Story",
-    intro: "“Love is patient, love is kind… It always protects, always trusts, always hopes, always perseveres.” — 1 Corinthians 13:4, 7",
-    chapters: [
-      { when: "The beginning", title: "Two Callings", image: "/images/portrait/couples%20(5).webp",
-        text: "Two ordinary paths, two busy lives — each one quietly leading toward the other long before either of them knew it." },
-      { when: "Getting to know you", title: "Endless Conversations", image: "/images/portrait/couples%20(7).webp",
-        text: "Long talks over good food, laughter that made the hours disappear, and the comfort of finding someone who simply understands. Somewhere between the stories and the smiles, a friendship became something more." },
-      { when: "Growing together", title: "Through Every Season", image: "/images/portrait/couples%20(10).webp",
-        text: "Through busy days and quiet ones, they learned to pray together, to listen, and to choose each other again and again — building on a foundation that lasts." },
-      { when: "The question", title: "Forever Starts with Yes", image: "/images/portrait/couples%20(4).webp",
-        text: "One unforgettable moment, one ring and one heartfelt question. Aldrin asked Cha to spend the rest of her life with him — and she said yes." },
-      { when: "March 19, 2027", title: "Our Forever Begins", image: "/images/portrait/couples%20(2).webp",
-        text: "“So they are no longer two, but one.” — Matthew 19:6. On March 19, 2027, before God, our families and our dearest friends, we will say “I do” at St. Therese of the Child Jesus and the Holy Face Parish Church — and we would love for you to be there." },
-    ] as StoryChapter[],
+    title: "In God’s Perfect Plan",
+    intro: "“I hold you in my heart, for we have shared God’s blessings.” — Philippians 1:7",
+    chapters: [] as StoryChapter[], // add the couple's chapters in the dashboard (Love Story); empty = section hidden
   },
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "3:30 PM", label: "Guest Arrival", place: "St. Therese of the Child Jesus and the Holy Face Parish Church", note: "Kindly be seated 30 minutes before the ceremony" },
-    { time: "4:00 PM", label: "Wedding Ceremony", place: "St. Therese of the Child Jesus and the Holy Face Parish Church" },
-    { time: "To follow", label: "Reception", place: "Mountain Rock Resort, Lipa City", icon: "program" },
+    { time: "1:30 PM", label: "Time of Arrival", place: "Our Lady of Purification Parish Church, Binmaley", note: "Kindly be seated before the ceremony begins" },
+    { time: "To follow", label: "Wedding Ceremony", place: "Our Lady of Purification Parish Church, Binmaley" },
+    { time: "To follow", label: "Reception", place: "Golden Rays View Hotel – B&T Seafoods Restaurant, Lingayen", icon: "program" },
   ] as { time: string; label: string; place?: string; note?: string; icon?: string }[], // place = location; icon: picked from the label (lib/timeline.ts), or name one
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
   accommodation: {
     eyebrow: "For Our Out-of-Town Guests",
     title: "Where to Stay",
-    intro:
-      "Travelling from afar to celebrate with us? We are so grateful — and we want you to rest well. Here are a few places close to the reception in Lipa City that we happily recommend.",
-    note: "Rooms may fill up around our wedding date, so we suggest booking early. If you need any help planning your stay, don’t hesitate to message us — we’d love to help.",
-    // photos: the hotels' own listing photos (provided by the properties via Agoda), credited on each card (public/images/stay)
-    hotels: [
-      {
-        name: "3 Peaks Resort & Boutique Hotel",
-        address: "Dagatan Road cor. Alaminos–Lipa Road, Brgy. Talisay, Lipa City",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=3+Peaks+Resort+and+Boutique+Hotel+Talisay+Lipa+City",
-        note: "The closest to our celebration — right in Talisay, at the foot of the mountains. Suites from standard to executive, an outdoor pool, a spa and a restaurant on site; pet-friendly and wheelchair accessible.",
-        images: ["/images/stay/3-peaks.webp"],
-        credit: "3 Peaks Resort & Boutique Hotel via Agoda",
-        creditUrl: "https://www.agoda.com/",
-      },
-      {
-        name: "The Suites at Mount Malarayat",
-        address: "Mount Malarayat Golf & Country Club, Brgy. Dagatan, Lipa City",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Suites+at+Mount+Malarayat+Lipa+City",
-        note: "A quiet stay inside the golf and country club estate, next door to Talisay. A large pool, tennis court, spa and a kids’ club — lovely for families making a weekend of it.",
-        images: ["/images/stay/malarayat.webp"],
-        credit: "The Suites at Mount Malarayat via Agoda",
-        creditUrl: "https://www.agoda.com/",
-      },
-      {
-        name: "Solano Hotel & Resort at Casa Ysabel",
-        address: "Casa Ysabel, G. A. Solis Street, Poblacion, Lipa City",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Solano+Hotel+and+Resort+Casa+Ysabel+Lipa+City",
-        note: "Filipino-Spanish charm beside the Lipa Cathedral, in the heart of the city — with a courtyard, an outdoor pool and a coffee shop.",
-        images: ["/images/stay/casa-ysabel.webp"],
-        credit: "Solano Hotel & Resort at Casa Ysabel via Agoda",
-        creditUrl: "https://www.agoda.com/",
-      },
-      {
-        name: "Hotel 1925",
-        address: "Lamar, Pilahan Street, Brgy. Sabang, Lipa City",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+1925+Lipa+City",
-        note: "A boutique hotel in a restored warehouse, full of old-world character: machuca tiles, a grand staircase, 16 suites and two restaurants.",
-        images: ["/images/stay/hotel-1925.webp"],
-        credit: "Hotel 1925 via Agoda",
-        creditUrl: "https://www.agoda.com/",
-      },
-      {
-        name: "AMALFI718 Hotel",
-        address: "Km 84, President Jose P. Laurel Highway, Brgy. Sabang, Lipa City",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=AMALFI718+Hotel+Lipa+City",
-        note: "A boutique hotel right across from SM City Lipa, with an outdoor pool, a restaurant and a lounge — easy for shopping and dining nearby.",
-        images: ["/images/stay/amalfi718.webp"],
-        credit: "AMALFI718 Hotel via Agoda",
-        creditUrl: "https://www.agoda.com/",
-      },
-    ] as Hotel[],
+    intro: "Travelling from afar to celebrate with us? Here are a few places near Binmaley and Lingayen that we happily recommend.",
+    note: "Rooms may fill up around our wedding date, so we suggest booking early.",
+    hotels: [] as Hotel[], // add hotels in the dashboard (Where to Stay); empty = section hidden
   },
 
   // "Explore": sights near the ceremony and reception, for guests staying a day or two.
   explore: {
     eyebrow: "While You’re in Town",
-    title: "Explore Lipa City",
+    title: "Explore Pangasinan",
     intro: "Staying a little longer? Here are a few places we love near the church and the reception.",
     spots: [] as Spot[],
   },
 
-  // Guest attire color palette
-  motif: [
-    { name: "Chocolate Brown", hex: "#3F2318" },
-    { name: "Espresso Brown", hex: "#6B4530" },
-    { name: "Caramel Brown", hex: "#B07A45" },
-    { name: "Mocha Brown", hex: "#C9A084" },
-    { name: "Beige Brown", hex: "#E8D2B5" },
-  ],
+  // Guest attire: no colour coding for this wedding (components/DressCode.tsx shows the printed attire guide)
+  motif: [] as { name: string; hex: string }[],
 
   dressCode: {
-    subtitle: "Formal & Semi-Formal Attire", // under the title (the motif's name); "" = none
-    guideImage: "/images/details/guests.webp", // attire illustration under the banner; "" = none
-    showGuide: false, // off: the Guests group below already shows this illustration
-    kind: "Guest Attire Color Palette", // heading above the color circles; "" = none
-    showMotif: true, // the color circles
-    // one item per line = a bulleted list; a line in CAPITALS = its heading. "" = none
+    subtitle: "Principal Sponsors & Guests", // under the title; "" = none
+    guideImage: "", // attire illustration under the banner; "" = none
+    showGuide: false,
+    kind: "", // heading above the color circles; "" = none
+    showMotif: false, // no color coding
     intro: "",
-    showGroups: true, // the dress groups (all start closed; tap to open)
+    showGroups: true,
     groups: [
       {
         title: "Principal Sponsors",
-        gentlemen: "Formal attire: Barong Tagalog & black pants",
-        ladies: "Formal attire: Filipiniana in camel color",
-        colors: ["#C19A6B"],
-        note: "Camel",
-        image: "/images/details/principal_sponsors.webp",
-        hidden: false,
-      },
-      {
-        title: "Entourage",
-        gentlemen: "Formal attire: Barong Tagalog & black pants",
-        ladies: "Formal attire: beige floor-length gown",
-        colors: ["#E8D2B5"],
-        note: "Beige",
-        image: "/images/details/entourage.webp",
+        gentlemen: "Traditional Barong with Black Slacks",
+        ladies: "Filipiniana",
+        colors: [],
+        note: "",
+        image: "",
         hidden: false,
       },
       {
         title: "Guests",
-        gentlemen: "Semi-formal attire: long-sleeve polo or dress shirt with slacks",
-        ladies: "Semi-formal attire: long or midi dress",
-        colors: ["#3F2318", "#6B4530", "#B07A45", "#C9A084", "#E8D2B5"],
-        note: "We would love to see you in beige brown, mocha brown, caramel brown, espresso brown and chocolate brown.",
-        image: "/images/details/guests.webp",
+        gentlemen: "Semi Formal or Casual",
+        ladies: "Semi Formal or Casual",
+        colors: [],
+        note: "No color coding",
+        image: "",
         hidden: false,
       },
     ] as DressGroup[],
@@ -228,80 +163,77 @@ export const defaultWedding = {
   },
   // Roles you add in the dashboard (Personal Invites → Roles), each with its own heading in the Entourage.
   // label = heading on the site, ask = the "Will you be …?" text. e.g. { label: "Candle Sponsors", ask: "our candle sponsor" }
-  customRoles: [] as CustomRole[],
+  customRoles: [
+    { label: "To Carry Our Symbol of Love", ask: "To Carry Our Symbol of Love" },
+    { label: "To Carry Our Symbol of Faith", ask: "To Carry Our Symbol of Faith" },
+    { label: "To Carry Our Symbol of Treasure", ask: "To Carry Our Symbol of Treasure" },
+  ] as CustomRole[],
   // the line under "The Entourage" heading: the two families' surnames ("" = none)
-  entourageFamilies: "Macaraig & Soriano Families",
+  entourageFamilies: "Ferrer – Bangsal Nuptials",
   // The approved Entourage. The "Invites" tab of the Google Sheet (lib/content.ts) wins as soon as it has anyone in it;
-  // while it is empty, this list is shown. Principal Sponsors: one person per line, Ninong (gentlemen, left) and Ninang (ladies, right); a Ninong followed
-  // by a Ninang share a row as a couple, anyone else sits alone on their own side. Order = the printed entourage.
+  // while it is empty, this list is shown. Principal Sponsors: Gentlemen (left) and Ladies (right) alternate so each
+  // printed row stays side by side. Order = the printed entourage.
   invites: [
-    { name: "Mr. Amado L. Macaraig (Deceased)", nickname: "", role: "Parent of the Groom", status: "approved" },
-    { name: "Mrs. Alona L. Macaraig", nickname: "", role: "Parent of the Groom", status: "approved" },
-    { name: "Mr. Charlie A. Soriano", nickname: "", role: "Parent of the Bride", status: "approved" },
-    { name: "Mrs. Ma. Eva M. Soriano", nickname: "", role: "Parent of the Bride", status: "approved" },
-    { name: "Mr. Reynaldo B. Adriano", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Julie T. Adriano", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Rene M. Atienza", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Susan J. Atienza", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Arcangel P. Bagsic", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Charity B. Bagsic", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Christopher M. Cueto", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Anna Liza C. Cueto", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Marlon D. De Torres", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Ruthcel L. De Torres", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Anthony C. Marasigan", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Anne Kenneth G. Marasigan", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Zosimo G. Mercado", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Lorena B. Mercado", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Willie A. Rosales", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Genelou R. Rosales", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Joselito P. Samson", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Gina B. Samson", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Cornelio V. Toreja", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Eileen R. Toreja", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Noel V. Toreja", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Mrs. Aurea Angelica P. Toreja", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Mr. Reymar L. Trilles", nickname: "", role: "Ninong", status: "approved" },
-    { name: "Ms. Reche M. Feliciano", nickname: "", role: "Ninang", status: "approved" },
-    { name: "Charlene Soriano-Jacobe", nickname: "", role: "Matron of Honor", status: "approved" },
-    { name: "Paul Ian B. Bagsic", nickname: "", role: "Best Man", status: "approved" },
-    { name: "Maricris T. Adriano", nickname: "", role: "Veil Sponsor", status: "approved" },
-    { name: "Marc Oliver B. Bagsic", nickname: "", role: "Veil Sponsor", status: "approved" },
-    { name: "Lizzie Anne O. Manalili", nickname: "", role: "Cord Sponsor", status: "approved" },
-    { name: "Marc Joseph B. Bagsic", nickname: "", role: "Cord Sponsor", status: "approved" },
-    { name: "Eianah Ashley L. Ingco", nickname: "", role: "Candle Sponsor", status: "approved" },
-    { name: "Alron Shannen F. Trilles", nickname: "", role: "Candle Sponsor", status: "approved" },
-    { name: "Desiree D. Sanchez", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Jherlyn P. Mendoza", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Dyseree C. Abaday", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Mylex C. Caringal", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Maricar J. Mabaquiao", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Maria Milagrosa E. Mabaquiao", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "Christine May M. Hosmillo", nickname: "", role: "Bridesmaid", status: "approved" },
-    { name: "John Loyd L. Reantaso", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "John Hilton A. Alcantara", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "Patrick Henry T. Guillen", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "Jeremiah Kyle Salarda", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "Mark Johan D. Macaraig", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "John Mark A. Geronimo", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "Ivan Christian F. Soriano", nickname: "", role: "Groomsman", status: "approved" },
-    { name: "Ma. Flordeliza May C. Soriano", nickname: "", role: "Flower Girl", status: "approved" },
-    { name: "Cataleya Therese S. Jacobe", nickname: "", role: "Flower Girl", status: "approved" },
-    { name: "Zach Gabriel M. Hosmillo", nickname: "", role: "Ring Bearer", status: "approved" },
-    { name: "Christian Jake C. Soriano", nickname: "", role: "Bible Bearer", status: "approved" },
-    { name: "Drake G. Reantaso", nickname: "", role: "Coin Bearer", status: "approved" },
+    { name: "Mr. Wilfredo Lavarias Ferrer (+)", nickname: "", role: "Parent of the Groom", status: "approved" },
+    { name: "Mrs. Rosario Garcia Vinluan", nickname: "", role: "Parent of the Groom", status: "approved" },
+    { name: "Mr. Leonardo Ynzon Bangsal", nickname: "", role: "Parent of the Bride", status: "approved" },
+    { name: "Mrs. Margarita Victorio Bangsal", nickname: "", role: "Parent of the Bride", status: "approved" },
+    { name: "Mr. Hirdesh Kumar Gupta", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Brgy. Capt. Marietta C. Velasco", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Roderick F. Talon", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Shirley M. Bangsal", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Oscar M. Cifra", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Ma. Leonora Teresa A. Martinez", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Egberto Dalmacio", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Ms. Helen Zamora", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Fructuoso S. Bravo, Jr.", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Myma Erto", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Jesus Christopher F. Sison", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Lourdes Z. Cruz", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Bobet R. Yanes", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Rhodora A. Yanes", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Diosdado A. Aficial", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Jamaica R. Buraga", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Mr. Rolando N. Garcia", nickname: "", role: "Ninong", status: "approved" },
+    { name: "Mrs. Nelia B. Caramat", nickname: "", role: "Ninang", status: "approved" },
+    { name: "Celso C. Banlaoi", nickname: "", role: "Candle Sponsor", status: "approved" },
+    { name: "Dalhia N. Dalogdog", nickname: "", role: "Candle Sponsor", status: "approved" },
+    { name: "Erwin V. Perez", nickname: "", role: "Veil Sponsor", status: "approved" },
+    { name: "Juvyl A. Soriano", nickname: "", role: "Veil Sponsor", status: "approved" },
+    { name: "Cyril M. Victorio", nickname: "", role: "Cord Sponsor", status: "approved" },
+    { name: "Aliza Mae D. Julian", nickname: "", role: "Cord Sponsor", status: "approved" },
+    { name: "Julio B. Fernandez, Jr.", nickname: "", role: "Best Man", status: "approved" },
+    { name: "Cristy V. Saludes", nickname: "", role: "Maid of Honor", status: "approved" },
+    { name: "Calvin James B. Salvador", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Jefferson F. Abulencia", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Rovenson G. Vinluan", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Andrei Matteo D. Bangsal", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Bryan F. Abulencia", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Joshua Caleb B. Salvador", nickname: "", role: "Groomsman", status: "approved" },
+    { name: "Abegail A. Soriano", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Clarence F. Bangsal", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Athena Nicole V. Soriano", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Roxanne Mae G. Vinluan", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Ruth F. Bangsal", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Fave Angiela A. Victorio", nickname: "", role: "Bridesmaid", status: "approved" },
+    { name: "Ris Ian S. Bangsal", nickname: "", role: "To Carry Our Symbol of Love", status: "approved" },
+    { name: "Xakeuz Isaiah D. Coquia", nickname: "", role: "To Carry Our Symbol of Faith", status: "approved" },
+    { name: "Rhoronoa Xavier B. Fuaso", nickname: "", role: "To Carry Our Symbol of Treasure", status: "approved" },
+    { name: "Audrie Margarette D. Bangsal", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Aliya Faith A. Barbero", nickname: "", role: "Flower Girl", status: "approved" },
+    { name: "Aviana C. Mararac", nickname: "", role: "Flower Girl", status: "approved" },
   ] as Invite[],
   // Shown under the Entourage, each person with their part (not personal invites: some also have a role above).
   crew: [] as CrewGroup[],
 
   invitation:
-    "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
+    "By the grace of God and with the blessing of our families, we warmly request the honor of your presence to rejoice and celebrate with us as we place our love and future in His hands.",
 
   rsvp: {
-    deadline: "February 19, 2027",
+    deadline: "", // "on or before …" — set the date in the dashboard ("" hides the line)
     // "A note on guests"
     message:
-      "Our wedding is strictly by personal invitation only, with a limited number of guests. Only guests included in our official guest list will be allowed to enter — plus ones are not allowed unless personally invited. Kindly confirm your attendance through this website on or before February 19, 2027.",
+      "We have reserved a seat for you. Kindly let us know whether you can join us through this website, or send us a message on FB Messenger: Wils Garcia Ferrer / Ann Charisse.",
     maxGuests: 1,
     // "input": guests type their own name. "search": guests find their name in the guest list below
     // (encoded in the dashboard) and confirm pax, phone number and message. The list never reaches the browser.
@@ -321,20 +253,18 @@ export const defaultWedding = {
 
   // "Wedding Reminders" (the reminders section): a row of small photos, then short titled notes. Add, edit and reorder them in the dashboard (Reminders).
   reminders: {
-    title: "Wedding Reminders",
+    title: "Reminders",
     intro: "A few gentle notes, so that all of us may simply be present and enjoy the day together.",
     photos: [
-      "/images/portrait/couples%20(5).webp", "/images/portrait/couples%20(10).webp", "/images/portrait/couples%20(7).webp",
+      "/images/portrait/couples%20(5).webp", "/images/portrait/couples%20(7).webp", "/images/portrait/couples%20(3).webp",
     ] as string[],
     items: [
-      { title: "Formal Attire", text: "We would love to see you dressed in our colours of champagne gold, beige and brown. Gentlemen, a suit or blazer in beige or brown; ladies, a long or midi dress in any of our three shades." },
-      { title: "By Personal Invitation Only", text: "Ours is an intimate celebration, shared with a limited number of family and friends. Admission is reserved for those named on our guest list, and we are so grateful you are among them." },
-      { title: "Plus One", text: "We have reserved a seat in your honor. As much as we wish we could welcome everyone, we are unable to accommodate guests beyond those named on your invitation." },
-      { title: "Arrival", text: "The ceremony begins promptly at 4:00 PM at St. Therese of the Child Jesus and the Holy Face Parish Church, Talisay, Lipa City. Kindly be seated by 3:30 PM so we may begin together, unhurried." },
-      { title: "Reception", text: "After we say “I do,” please join us for dinner and celebration at Mountain Rock Resort, Santo Tomas–Lipa Road, Lipa City, Batangas." },
-      { title: "Gift Guide", text: "Your presence and your prayers are the truest gifts we could hope for. Should you wish to bless us further, a monetary gift as we begin our married life would be warmly appreciated." },
-      { title: "Unplugged Ceremony", text: "During the ceremony, we invite you to set your phones aside and share the moment with us, while our photographers capture it. Afterwards, snap away, and share your photos with #AldrinAndCha2027." },
-      { title: "RSVP", text: "Kindly let us know whether you can join us through this website on or before February 19, 2027. Your reply helps us prepare a place for you." },
+      { title: "Be On Time", text: "Time of arrival is 1:30 PM at Our Lady of Purification Parish Church, Binmaley, Pangasinan. Kindly arrive early so we may begin together, unhurried." },
+      { title: "Finish the Event", text: "Please stay with us until the very end of the celebration at Golden Rays View Hotel – B&T Seafoods Restaurant, Lingayen. Every moment is sweeter with you there." },
+      { title: "Enjoy and Have Fun", text: "Laugh, dance and celebrate with us — your joy is part of our story." },
+      { title: "Attire", text: "Principal Sponsors: gentlemen in Traditional Barong with Black Slacks, ladies in Filipiniana. Guests: semi formal or casual — no color coding." },
+      { title: "Gift Guide", text: "Your presence at our wedding is the greatest gift we could ask for. However, if you would like to bless us with a gift, a monetary contribution towards our future together would be sincerely appreciated in place of traditional presents." },
+      { title: "RSVP", text: "Kindly let us know whether you can join us through this website, or send us a message on FB Messenger: Wils Garcia Ferrer / Ann Charisse." },
     ] as { title: string; text: string }[],
   },
 
@@ -346,11 +276,9 @@ export const defaultWedding = {
 
   gifts: {
     intro:
-      "We request your prayers and presence above all else. However, monetary gifts for our future as we begin married life together would be much appreciated.\n\nThank you for being part of our love story.",
+      "Your presence at our wedding is the greatest gift we could ask for.\n\nHowever, if you would like to bless us with a gift, a monetary contribution towards our future together would be sincerely appreciated in place of traditional presents.",
     // accountNumber may be masked ("****7060"): it is then shown as is, without a "Copy number" button
-    accounts: [
-      { bank: "BDO", accountName: "Charlles Irish M. Soriano", accountNumber: "**********9991", qr: "/QR/BDO.png" },
-    ] as { bank: string; accountName: string; accountNumber: string; qr: string }[], // account cards appear once one is added
+    accounts: [] as { bank: string; accountName: string; accountNumber: string; qr: string }[], // account cards appear once one is added
   },
 
   // Wedding playlist: a few favourite songs (YouTube links). Playing one pauses the background song; pausing or
@@ -388,7 +316,8 @@ export const defaultWedding = {
 
   // Page layout: order of the sections between the hero and the footer, and which are switched off.
   layout: {
-    order: [...DEFAULT_ORDER] as string[],
+    // the passport (invitation) opens the page right after the hero, then the date and the details
+    order: ["letter", "invitation", ...DEFAULT_ORDER.filter((k) => k !== "letter" && k !== "invitation")] as string[],
     hidden: ["explore"] as string[], // Explore: no places listed for this wedding
     // sections left out on personal invite links (?to=…). RSVP by default: their Yes/No on the letter is their reply.
     inviteHidden: ["rsvp"] as string[],
@@ -404,23 +333,23 @@ export const defaultWedding = {
 
   // Opening screen (the envelope). Dashboard → Opening. Names, date, time and venue come from the other tabs.
   opening: {
-    eyebrow: "Together with their families",
-    hint: "Tap the seal to open",
+    eyebrow: "Passport to Marriage",
+    hint: "Tap the passport to open",
     invited: "You are invited",
-    to: "to the wedding of",
+    to: "to the marriage of",
     showTime: true,
     showVenue: true,
     // lower part of the card (seen while it is drawn out, and when it pops up on "View Invitation")
     cardNote: "Reception to follow at", // the church is named above it on the card; the resort below
     showReception: true,
-    cardClosing: "We can't wait to celebrate with you",
-    showHashtag: true,
+    cardClosing: "In God’s perfect plan",
+    showHashtag: false,
     button: "View Invitation",
     countdown: true,
     countText: "to go", // "48 days to go"
     todayText: "Today is the day",
     // handwritten captions on the 12 collage prints (only the polaroids — 1, 3, 5, 7, 8, 10, 12 — show one)
-    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "03 · 19 · 27"] as string[],
+    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "01 · 05 · 27"] as string[],
     bouquet: "/decoration/bottom-left.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
     bouquetSide: "left" as "left" | "right",
     seal: "/monogram/seal.webp", // wax seal picture (cracks in two on opening); "" = the drawn seal in the envelope colours
@@ -444,13 +373,13 @@ export const defaultWedding = {
       card: { d: "/images/card-d.webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
       envLeft: { m: "/images/portrait/couples%20(6).webp" },
-      envRight: { m: "/images/portrait/couples%20(9).webp" },
+      envRight: { m: "/images/portrait/couples%20(8).webp" },
       envCenter: { m: "/images/portrait/couples%20(1).webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [
       "/images/portrait/couples%20(3).webp",
-      "/images/portrait/couples%20(9).webp",
+      "/images/portrait/couples%20(8).webp",
       "/images/portrait/couples%20(1).webp",
     ] as string[],
     gallery: [
@@ -483,7 +412,8 @@ export const photoSide = (c: StoryChapter, i: number): "left" | "right" =>
   c.side === "left" || c.side === "right" ? c.side : i % 2 ? "right" : "left";
 export type RsvpMode = "input" | "search";
 /** A name the couple encoded for the RSVP search, with the number of seats reserved for them. */
-export type GuestEntry = { name: string; pax: number };
+/** An RSVP search result. Entourage members also carry their role ("our Ninong") and their personal invitation link. */
+export type GuestEntry = { name: string; pax: number; role?: string; link?: string };
 export type InviteStatus = "pending" | "approved" | "declined";
 export type CustomRole = { label: string; ask: string };
 /** People listed under the Entourage with their part (singers, musicians, coordinators). */

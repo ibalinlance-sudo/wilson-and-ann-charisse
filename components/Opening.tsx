@@ -4,8 +4,7 @@ import { findInvite } from "@/lib/wedding";
 import { weekdayOf } from "@/lib/date";
 import { useHiddenSections, useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
-import ButterflyGarden from "./ButterflyGarden";
-import IntroScene, { type Stage } from "./IntroScene";
+import PassportIntro, { type Stage } from "./PassportIntro";
 import { menuSections } from "@/lib/sections";
 
 
@@ -115,27 +114,23 @@ export default function Opening() {
       later(400, "ready");
       return;
     }
-    // seal cracks + flap opens → card is drawn out (it stays in the envelope) → photos fan out + "View Invitation"
+    // the cover swings open (0–1.6s) → the entry stamp lands on the data page → "View Invitation"
     setStage("opening");
-    // seal cracks (0–1s) · flap peels open slowly (0.75–2.85s) · card drawn out (2.9–5.5s) · waits for the button
-    later(2900, "rising");
-    later(5500, "ready");
+    later(1700, "rising");
+    later(2500, "ready");
   };
 
   // "View Invitation": a staged exit into the site (globals.css, "View Invitation" — a staged exit)
   const view = () => {
     if (stage !== "ready") return;
     setStage("leaving");
-    window.dispatchEvent(new Event("butterflies:scatter")); // any resting on the card take off as it comes forward
-    // the hero starts its entrance while the envelope is still dissolving over it (see Hero.tsx)
-    // photos tossed up · envelope drops · card pops (0–1.4s) → card comes forward and fills the screen (1.3–2.55s)
-    // → holds a beat → dissolves into the hero (2.85–3.75s)
+    // the passport lifts towards the guest and the screen dissolves into the hero (see Hero.tsx)
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    timers.current.push(setTimeout(() => window.dispatchEvent(new Event("wedding:reveal")), calm ? 200 : 3350));
-    later(calm ? 900 : 3800, "open");
+    timers.current.push(setTimeout(() => window.dispatchEvent(new Event("wedding:reveal")), calm ? 200 : 900));
+    later(calm ? 900 : 1700, "open");
   };
 
-  // The envelope tap starts the song (browsers only allow sound after a tap). If that is blocked,
+  // The passport tap starts the song (browsers only allow sound after a tap). If that is blocked,
   // the next tap or key press anywhere starts it. It then loops for as long as the page is open.
   const userPaused = useRef(false);
   const startMusic = () => {
@@ -153,10 +148,7 @@ export default function Opening() {
   return (
     <>
       {/* ── Opening scene ── */}
-      {stage !== "open" && <IntroScene stage={stage} guest={guest} onOpen={open} onView={view} />}
-
-      {/* the butterflies from the envelope, living on over the site */}
-      <ButterflyGarden />
+      {stage !== "open" && <PassportIntro stage={stage} guest={guest} onOpen={open} onView={view} />}
 
       {/* ── Nav ── */}
       <header className={`nav ${solid ? "solid" : ""} ${menu ? "menu-open" : ""}`}>

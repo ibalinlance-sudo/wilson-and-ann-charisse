@@ -1,42 +1,38 @@
 "use client";
 import Photo from "./Photo";
 import SectionDeco from "./SectionDeco";
+import { useWedding } from "./WeddingProvider";
+import { shortDate } from "./Invitation";
+import { Stamp } from "./PassportIntro";
 
-// Fixed dress code, laid out like the couple's reference card: text and picture side by side,
-// alternating sides, each with its colour circles. (Not driven by saved dashboard content.)
-type Row = { who: string; attire: string; lines: string[]; colors: { name: string; hex: string }[]; image: string };
+// Attire, as on the couple's printed passport: each group is a small "visa page" with a stamp in the corner.
+// (Fixed text from the invitation; not driven by saved dashboard content.)
+type Row = { who: string; stamp: string; img: string; imgAlt: string; side?: boolean; parts: { label?: string; lines: string[] }[] };
 
 const ROWS: Row[] = [
   {
     who: "Principal Sponsors",
-    attire: "Formal Attire",
-    lines: ["Ladies in Camel color Filipiniana", "Gentlemen in Barong Tagalog & Black Pants"],
-    colors: [{ name: "Camel", hex: "#C19A6B" }],
-    image: "/images/details/principal_sponsors.webp",
-  },
-  {
-    who: "Entourage",
-    attire: "Formal Attire",
-    lines: ["Ladies in Beige Floor-length gown", "Gentlemen in Barong Tagalog & Black Pants"],
-    colors: [{ name: "Beige", hex: "#E8D2B5" }],
-    image: "/images/details/entourage.webp",
+    stamp: "Formal",
+    img: "/images/details/principal-sponsors-attire.webp",
+    imgAlt: "A lady in a Filipiniana gown and a gentleman in a traditional barong with black slacks",
+    side: true, // tall figures: beside the wording
+    parts: [
+      { label: "For the Gentlemen", lines: ["Traditional Barong with Black Slacks"] },
+      { label: "For the Ladies", lines: ["Filipiniana"] },
+    ],
   },
   {
     who: "Guests",
-    attire: "Semi-Formal Attire",
-    lines: ["We would love to see you in beige brown, mocha brown, caramel brown, espresso brown and chocolate brown"],
-    colors: [
-      { name: "Chocolate Brown", hex: "#3F2318" },
-      { name: "Espresso Brown", hex: "#6B4530" },
-      { name: "Caramel Brown", hex: "#B07A45" },
-      { name: "Mocha Brown", hex: "#C9A084" },
-      { name: "Beige Brown", hex: "#E8D2B5" },
-    ],
-    image: "/images/details/guests.webp",
+    stamp: "Welcome",
+    img: "/images/details/guest-attire.webp",
+    imgAlt: "Guests in semi-formal and casual attire in soft browns, beige and rust",
+    parts: [{ lines: ["Semi Formal or Casual", "No color coding"] }],
   },
 ];
 
 export default function DressCode() {
+  const w = useWedding();
+  const date = shortDate(w.dateISO);
   return (
     <section id="dress-code" className="sec-cream">
       <div className="dress-hero">
@@ -44,25 +40,29 @@ export default function DressCode() {
         <div className="shade" />
         <div className="inner reveal">
           <p className="eyebrow">What to Wear</p>
-          <h2 className="title">Dress <em>Code</em></h2>
+          <h2 className="title">Attire</h2>
           <div className="rule" />
         </div>
       </div>
       <div className="section dress-body has-deco" style={{ paddingTop: 8 }}>
         <SectionDeco spots={["bl"]} frame={false} />
-        <div className="dc-rows">
-          {ROWS.map((r, i) => (
-            <div key={r.who} className={`dc-row reveal ${i % 2 ? "flip" : ""} ${r.colors.length > 1 ? "wide" : ""}`}>
-              <div className="dc-text">
-                <p className="dc-who">{r.who}</p>
-                <h3 className="dc-attire">{r.attire}</h3>
-                {r.lines.map((l) => <p key={l} className="dc-line">{l}</p>)}
-                <div className="dc-dots">
-                  {r.colors.map((c) => <span key={c.hex} className="dc-dot" style={{ background: c.hex }} title={c.name} aria-label={c.name} />)}
+        <div className="dc-visas">
+          {ROWS.map((r) => (
+            <article key={r.who} className={`dc-visa reveal ${r.side ? "is-side" : ""}`}>
+              <img className="dc-visa-img" src={r.img} alt={r.imgAlt} loading="lazy" decoding="async" />
+              <p className="pp-label">Visa · Attire</p>
+              <h3 className="dc-who">{r.who}</h3>
+              {r.parts.map((p, i) => (
+                <div key={i} className="dc-part">
+                  {p.label && <p className="dc-for">{p.label}</p>}
+                  {p.lines.map((l) => <p key={l} className="dc-line">{l}</p>)}
                 </div>
-              </div>
-              <img className="dc-img" src={r.image} alt={`${r.who} attire`} loading="lazy" decoding="async" />
-            </div>
+              ))}
+              {/* the visa stamp: pressed into the bottom-right corner once the page comes into view */}
+              <span className="dc-stamp" aria-hidden>
+                <Stamp date={date} mono={w.monogram.join(" · ")} word={r.stamp.toUpperCase()} rim={`✦ ${r.who.toUpperCase()} ✦ ATTIRE VISA`} />
+              </span>
+            </article>
           ))}
         </div>
       </div>

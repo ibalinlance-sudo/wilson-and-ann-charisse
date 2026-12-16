@@ -57,8 +57,11 @@ export default function LetterMessage({ invite, nick, declined = false, onClose,
 
         {state === "done" ? (
           <div className="rm-done">
-            <div className="rm-seal"><Monogram /></div>
-            <h3 className="rm-title">Thank you, {nick}!</h3>
+            <div className="rm-done-band">
+              <div className="rm-seal"><Monogram /></div>
+              <p className="rm-eyebrow">Message sent</p>
+              <h3 className="rm-title">Thank you, {nick}!</h3>
+            </div>
             <p className="rm-lead">{wedding.groom} &amp; {wedding.bride} will treasure your message.{wallOn ? " It’s now on our wishes wall." : ""}</p>
             {wallOn && <button className="rm-link" onClick={seeWall}>See it on the wishes wall →</button>}
             <button className="rm-submit" onClick={onClose}>Close</button>

@@ -5,6 +5,7 @@ import Photo from "./Photo";
 import { useWedding } from "./WeddingProvider";
 import { IconCalendar } from "./Icons";
 import { defaultWedding } from "@/lib/wedding";
+import { Flights } from "./PassportIntro";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DOW = ["S", "M", "T", "W", "T", "F", "S"];
@@ -53,6 +54,10 @@ export default function SaveTheDate() {
         )}
         <div className="shade" />
       </div>
+      {/* one plane drawing a dashed trail up behind the card: white over the photo, coral over the cream paper
+          (two identical layers, each shown only over its part) */}
+      <Flights id="sd-trail-w" className="ppi-flights sd-flights sd-flights-photo" only={[4]} />
+      <Flights id="sd-trail-c" className="ppi-flights sd-flights sd-flights-paper" only={[4]} />
 
       <div className="sd-card reveal">
         <div className="sd-paper">
@@ -90,6 +95,8 @@ export default function SaveTheDate() {
             <a className="sd-btn" href={googleCalendarUrl(wedding)} target="_blank" rel="noopener noreferrer"><IconCalendar /> Google</a>
             <button className="sd-btn" onClick={() => downloadIcs(wedding)}><IconCalendar /> Apple / Outlook</button>
           </div>
+          <p className="sd-note">Add our day to your calendar so you&rsquo;ll be reminded when it comes &mdash; we can&rsquo;t wait to celebrate with you.</p>
+          <p className="sd-love">with love, {wedding.groom} &amp; {wedding.bride}</p>
         </div>
       </div>
     </section>

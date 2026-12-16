@@ -4,8 +4,19 @@ import type { GuestEntry } from "@/lib/wedding";
 
 const MIN = 1;
 const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, "").length;
-export const initials = (name: string) => {
+/** Titles before a name ("Mrs.", "Brgy. Capt.", "Atty."…) — skipped for the first name and the initials. */
+const TITLE = /^(mr|mrs|ms|miss|mx|dr|dra|engr|atty|arch|hon|rev|fr|sr|sis|bro|ptr|pastor|brgy|kgd|kag|capt|col|gen|maj|lt|sgt|prof|sir|madam|ma'?am|mayor|gov|judge|the)\.?$/i;
+const nameParts = (name: string) => {
   const p = name.trim().split(/\s+/).filter(Boolean);
+  let i = 0;
+  // titles, then "Ma." (short for Maria, as in "Ma. Leonora"): greet by the name that follows
+  while (i < p.length - 1 && (TITLE.test(p[i]) || /^ma\.$/i.test(p[i]))) i++;
+  return p.slice(i);
+};
+/** The first name, without any title: "Mrs. Margarita Victorio Bangsal" → "Margarita". */
+export const firstName = (name: string) => nameParts(name)[0] ?? name.trim();
+export const initials = (name: string) => {
+  const p = nameParts(name);
   return ((p[0]?.[0] ?? "") + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
 };
 const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -119,7 +130,7 @@ export function GuestFinder({ inputRef, onPick }: { inputRef: React.RefObject<HT
                           className={i === active ? "on" : ""} onMouseEnter={() => setActive(i)} onMouseDown={(e) => e.preventDefault()} onClick={() => onPick(g)}>
                           <span className="rf-ini" aria-hidden>{initials(g.name)}</span>
                           <span className="rf-name">{res.matches.length ? <Highlight name={g.name} query={q} /> : g.name}</span>
-                          <span className="rf-seat">{g.pax} {g.pax === 1 ? "seat" : "seats"}</span>
+                          <span className={`rf-seat ${g.role ? "is-ent" : ""}`}>{g.role ? "Entourage" : `${g.pax} ${g.pax === 1 ? "seat" : "seats"}`}</span>
                         </button>
                       </li>
                     ))}
@@ -142,7 +153,7 @@ export function GuestFinder({ inputRef, onPick }: { inputRef: React.RefObject<HT
 
 /** Step 2 header: the found guest, shown like a place card. */
 export function GuestTicket({ guest, onReset }: { guest: GuestEntry; onReset: () => void }) {
-  const first = guest.name.trim().split(/\s+/)[0];
+  const first = firstName(guest.name);
   return (
     <div className="rt">
       <span className="rt-seal" aria-hidden>{initials(guest.name)}</span>

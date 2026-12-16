@@ -19,7 +19,7 @@ export const FONT_ROLES: { key: FontRole; label: string; hint: string; fallback:
 ];
 
 /** The site's original fonts (loaded by next/font in app/layout.tsx); "" in the theme means "keep this one". */
-export const DEFAULT_FONT_NAME: Record<FontRole, string> = { display: "Cormorant Garamond", body: "EB Garamond", script: "Pinyon Script" };
+export const DEFAULT_FONT_NAME: Record<FontRole, string> = { display: "Playfair Display", body: "Cormorant Garamond", script: "Pinyon Script" };
 
 type Preset = { id: string; name: string; file: string; kind: "script" | "serif" | "sans"; weight?: string; personal?: boolean };
 // Files live in /public/fonts. `personal`: demo / personal-use licence — fine for a private wedding site, not for commercial use.
@@ -52,18 +52,18 @@ export const googleCssUrl = (names: string[], full = true) =>
   `https://fonts.googleapis.com/css2?${names.map((n) => `family=${n.replace(/ /g, "+")}${full ? ":ital,wght@0,400;0,600;1,400" : ""}`).join("&")}&display=swap`;
 
 export const COLOR_VARS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "brown", label: "Main dark color", hint: "Headings, buttons, footer and dark panels", def: "#7a1538" },
-  { key: "wine", label: "Ink accent", hint: "Script titles and letter ink", def: "#8a1a42" },
-  { key: "olive-dark", label: "Deep accent", hint: "Buttons, borders and the envelope shade", def: "#b0245a" },
-  { key: "olive", label: "Accent", hint: "Envelope and decorative lines", def: "#e8b9c6" },
-  { key: "gold", label: "Highlight", hint: "Small ornaments and dividers", def: "#a86141" },
-  { key: "gold-soft", label: "Soft highlight", hint: "Gold accents and countdown text", def: "#d6a48a" },
-  { key: "blush-soft", label: "Soft cream", hint: "Soft cream backgrounds", def: "#fbf3f2" },
-  { key: "ivory", label: "Page background", hint: "The main background of the site", def: "#fbf3f2" },
-  { key: "cream", label: "Light background", hint: "Cards and alternate sections", def: "#f7e9ea" },
-  { key: "ink", label: "Text", hint: "Main text color", def: "#4a2230" },
-  { key: "ink-soft", label: "Soft text", hint: "Secondary text", def: "#6b3446" },
-  { key: "muted", label: "Muted text", hint: "Small captions and notes", def: "#9a6f7b" },
+  { key: "brown", label: "Main dark color", hint: "Headings, buttons, footer and dark panels", def: "#b9503b" },
+  { key: "wine", label: "Ink accent", hint: "Script titles and letter ink", def: "#c85a44" },
+  { key: "olive-dark", label: "Deep accent", hint: "Buttons, borders and the envelope shade", def: "#c85a44" },
+  { key: "olive", label: "Accent", hint: "Envelope and decorative lines", def: "#f3d6c8" },
+  { key: "gold", label: "Highlight", hint: "Small ornaments and dividers", def: "#c0894f" },
+  { key: "gold-soft", label: "Soft highlight", hint: "Gold accents and countdown text", def: "#ffe9dc" },
+  { key: "blush-soft", label: "Soft cream", hint: "Soft cream backgrounds", def: "#fbf1ea" },
+  { key: "ivory", label: "Page background", hint: "The main background of the site", def: "#f6eee4" },
+  { key: "cream", label: "Light background", hint: "Cards and alternate sections", def: "#f8ece3" },
+  { key: "ink", label: "Text", hint: "Main text color", def: "#5a2a20" },
+  { key: "ink-soft", label: "Soft text", hint: "Secondary text", def: "#7d3b2c" },
+  { key: "muted", label: "Muted text", hint: "Small captions and notes", def: "#9a6b5f" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;

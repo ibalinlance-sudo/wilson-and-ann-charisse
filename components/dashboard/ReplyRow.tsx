@@ -108,7 +108,7 @@ export default function ReplyRow({ l, n, table, onTable, hidden, onToggleHidden,
       <td className="db-rs-n">{n}</td>
       <td className="db-rs-name" title={[l.guestLink && `Personal invite: ${l.guestLink}`, l.row && `Sheet row ${l.row}`].filter(Boolean).join(" · ")}>
         <span className="db-rs-nm">{l.name || <em>(no name)</em>}</span>
-        {l.entourage ? <span className="db-rs-tag db-rs-tag-ent" title="Entourage: answers through their personal invite link">entourage</span>
+        {l.entourage ? <span className="db-rs-tag db-rs-tag-ent" title="Entourage: already confirmed; replies through their personal invite or the RSVP search">entourage</span>
           : (l.guestLink || l.viaInvite) && <span className="db-rs-tag" title={l.viaInvite ? "Answered their personal invite" : undefined}>invite</span>}
         {!!l.message?.trim() && (
           <>

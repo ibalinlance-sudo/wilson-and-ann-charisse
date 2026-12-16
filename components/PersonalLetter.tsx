@@ -5,6 +5,7 @@ import { slotOf, statusOf, type Group } from "@/lib/entourage";
 import { useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
 import LetterMessage from "./LetterMessage";
+import { firstName } from "./RsvpFinder";
 
 type NoteKey = keyof Wedding["letter"]["notes"];
 const NOTE_FOR: Record<Group, NoteKey> = {
@@ -34,7 +35,8 @@ export default function PersonalLetter() {
   }, []);
   if (!invite) return null;
 
-  const nick = invite.nickname.trim() || invite.name.trim().split(/\s+/)[0];
+  // the nickname if one is set, else the first name without its title ("Mr. Hirdesh Kumar Gupta" → "Hirdesh")
+  const nick = invite.nickname.trim() || firstName(invite.name);
   const status = statusOf(invite);
   const slot = slotOf(invite.role, wedding.customRoles);
   const note = slot ? wedding.letter.notes?.[NOTE_FOR[slot.group]]?.replace(/\{nickname\}/g, nick) : "";
@@ -87,7 +89,8 @@ export default function PersonalLetter() {
                 {msgSent
                   ? <p className="letter-sent">✓ Your message is on its way to {wedding.groom} &amp; {wedding.bride}.</p>
                   : <button className="btn btn-gold btn-sm" onClick={() => setMsgOpen(true)}>Leave a message for the couple</button>}
-                {showDress && slot && <a className="btn btn-outline btn-sm" href="#dresscode">See what to wear</a>}
+                {showDress && slot && <a className="btn btn-outline btn-sm" href="#dress-code"
+                  onClick={(e) => { const el = document.getElementById("dress-code"); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth" }); } }}>See what to wear</a>}
                 <button className="letter-change" disabled={busy} onClick={() => answer("declined")}>Can’t make it after all?</button>
               </div>
             )}

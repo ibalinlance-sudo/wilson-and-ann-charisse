@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { defaultWedding, photoSlotInfo, slugify, type PhotoSlotKey, type Wedding } from "@/lib/wedding";
-import { Area, Card, Grid, NumberField, ObjectList, PhotoGrid, PhotoPicker, Section, StringList, Text } from "./fields";
+import { Area, Card, Grid, ObjectList, PhotoGrid, PhotoPicker, Section, StringList, Text } from "./fields";
 import { Icon } from "./icons";
 import Rsvps from "./Rsvps";
 import LayoutEditor from "./LayoutEditor";
@@ -453,13 +453,27 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                 </div>
                 <p className="db-hint">
                   {(c.rsvp.mode ?? "input") === "search"
-                    ? "Guests search for their name from your guest list (add names in Guests & responses below), tap it, then confirm attendance, pax (up to the seats you reserved), phone number and a message. Only names on the list can reply. The list itself is never shown on the website."
-                    : "Guests type their own full name, then choose attendance, number of guests (up to the max below), phone number and a message."}
+                    ? "Guests search for their name from your guest list (add names in Guests & responses below), tap it, then confirm attendance, pax (up to the seats you reserved), phone number and a message. Only names on the list can reply. The list itself is never shown on the website. Entourage members and sponsors find themselves too: they're shown their role, are already confirmed, and can leave a message or open their personal invitation."
+                    : "Guests type their own full name, then choose attendance, number of guests (up to the max below), phone number and a message. Entourage members and sponsors who type their name are confirmed automatically."}
                 </p>
                 <Grid>
                   <Text label="Deadline" value={c.rsvp.deadline} onChange={(v) => up((d) => { d.rsvp.deadline = v; })} />
-                  <NumberField label={c.rsvp.mode === "search" ? "Max guests per reply (input mode)" : "Max guests per reply"} value={c.rsvp.maxGuests} onChange={(v) => up((d) => { d.rsvp.maxGuests = v; })} />
                 </Grid>
+                {/* max guests: one tap (input mode); in search mode each guest's seats come from the guest list */}
+                {(c.rsvp.mode ?? "input") === "search" ? (
+                  <p className="db-hint db-rsvp-seats">Seats per guest come from the guest list below: set each one on its row, or use <b>Set everyone</b> to give all guests the same number at once.</p>
+                ) : (
+                  <div className="db-field">
+                    <span className="db-label">Max guests per reply <em className="db-label-note">(the guest plus companions)</em></span>
+                    <div className="db-seg db-pax-chips" role="radiogroup" aria-label="Max guests per reply">
+                      {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                        <button key={n} type="button" role="radio" aria-checked={c.rsvp.maxGuests === n} className={c.rsvp.maxGuests === n ? "on" : ""}
+                          onClick={() => up((d) => { d.rsvp.maxGuests = n; })}>{n}</button>
+                      ))}
+                    </div>
+                    <p className="db-hint">{c.rsvp.maxGuests === 1 ? "Each reply is for one person only." : `Each guest can reply for themselves and up to ${c.rsvp.maxGuests - 1} ${c.rsvp.maxGuests === 2 ? "companion" : "companions"}.`}</p>
+                  </div>
+                )}
                 <Area label="Message" value={c.rsvp.message} onChange={(v) => up((d) => { d.rsvp.message = v; })} />
                 <label className="db-check">
                   <input type="checkbox" checked={c.rsvp.showWishes !== false} onChange={(e) => up((d) => { d.rsvp.showWishes = e.target.checked; })} />
