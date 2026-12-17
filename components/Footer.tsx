@@ -1,6 +1,5 @@
 "use client";
 import { useHiddenSections, useWedding } from "./WeddingProvider";
-import Monogram from "./Monogram";
 import { Flights } from "./PassportIntro";
 import { IconUp } from "./Icons";
 import { menuSections } from "@/lib/sections";
@@ -21,7 +20,8 @@ export default function Footer() {
       <span className="footer-map" aria-hidden />
       <Flights id="footer-trail" className="ppi-flights footer-flights" only={[0, 4]} />
       <div className="footer-main">
-        <span className="footer-seal"><Monogram /></span>
+        {/* the couple's framed W&A monogram, recoloured in CSS */}
+        <img className="footer-seal" src="/monogram/frontpage-web.png" alt="" width={760} height={871} loading="lazy" decoding="async" />
         <p className="footer-names">{wedding.groom} <span>&amp;</span> {wedding.bride}</p>
         <p className="footer-date"><span>{wedding.dateLabel}</span><i aria-hidden /><span>{wedding.ceremony.name}</span></p>
         {wedding.hashtag && <p className="footer-hash">{wedding.hashtag}</p>}

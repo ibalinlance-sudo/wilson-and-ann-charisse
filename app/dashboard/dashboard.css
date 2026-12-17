@@ -430,6 +430,7 @@
   content: ""; position: absolute; bottom: 4px; left: 4px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--db-brand);
 }
 .db-story-thumb.is-right::after { left: auto; right: 4px; }
+.db-story-count { position: absolute; right: 3px; top: 3px; padding: 1px 5px; border-radius: 8px; font-size: .62rem; font-style: normal; font-weight: 600; color: #fff; background: rgba(0, 0, 0, .55); }
 .db-story-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .db-story-when { font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--db-gold); }
 .db-story-text strong { display: block; font-size: .98rem; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

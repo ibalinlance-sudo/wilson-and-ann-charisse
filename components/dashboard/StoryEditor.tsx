@@ -1,8 +1,8 @@
 "use client";
 // Love story chapters: reorder by dragging (computer) or arrows (anywhere), duplicate, remove, and edit each one.
 import { useState } from "react";
-import { photoSide, type StoryChapter } from "@/lib/wedding";
-import { Area, PhotoPicker, Text } from "./fields";
+import { chapterPhotos, photoSide, type StoryChapter } from "@/lib/wedding";
+import { Area, PhotoGrid, Text } from "./fields";
 import { Icon } from "./icons";
 
 type Props = { items: StoryChapter[]; onChange: (v: StoryChapter[]) => void; uploadsEnabled: boolean };
@@ -33,7 +33,7 @@ export default function StoryEditor({ items, onChange, uploadsEnabled }: Props) 
     setOpen((o) => (o === i ? null : o !== null && o > i ? o - 1 : o));
   };
   const duplicate = (i: number) => { const next = [...items]; next.splice(i + 1, 0, { ...items[i] }); onChange(next); setOpen(i + 1); };
-  const add = () => { onChange([...items, { when: "", title: "", text: "", image: "" }]); setOpen(items.length); };
+  const add = () => { onChange([...items, { when: "", title: "", subtitle: "", text: "", image: "", images: [] }]); setOpen(items.length); };
 
   return (
     <div className="db-field">
@@ -63,6 +63,7 @@ export default function StoryEditor({ items, onChange, uploadsEnabled }: Props) 
                 <button type="button" className="db-story-main" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}>
                   <span className={`db-story-thumb ${side === "right" ? "is-right" : ""}`}>
                     {c.image ? <img src={c.image} alt="" loading="lazy" /> : <span>No photo</span>}
+                    {chapterPhotos(c).length > 1 && <em className="db-story-count">+{chapterPhotos(c).length - 1}</em>}
                   </span>
                   <span className="db-story-text">
                     <span className="db-story-when">{c.when || "No date yet"}</span>
@@ -81,10 +82,14 @@ export default function StoryEditor({ items, onChange, uploadsEnabled }: Props) 
               {isOpen && (
                 <div className="db-obj-body">
                   <div className="db-grid db-grid-2">
-                    <Text label="When" value={c.when} onChange={(v) => set(i, { when: v })} hint="e.g. June 2019, or “Not long after”" />
+                    <Text label="When" value={c.when} onChange={(v) => set(i, { when: v })} hint="e.g. 2019, June 2019, or “Not long after”" />
                     <Text label="Title" value={c.title} onChange={(v) => set(i, { title: v })} />
-                    <div className="db-wide"><Area label="Story" value={c.text} onChange={(v) => set(i, { text: v })} rows={4} /></div>
-                    <PhotoPicker label="Photo" value={c.image} onChange={(v) => set(i, { image: v })} enabled={uploadsEnabled} maxEdge={1600} prefer="portrait" />
+                    <div className="db-wide"><Text label="Subtitle" value={c.subtitle ?? ""} onChange={(v) => set(i, { subtitle: v })} hint="A short line under the title, in script" /></div>
+                    <div className="db-wide"><Area label="Story" value={c.text} onChange={(v) => set(i, { text: v })} rows={4} hint="Leave an empty line between paragraphs" /></div>
+                    <div className="db-wide">
+                      <PhotoGrid label="Photos" items={chapterPhotos(c)} onChange={(v) => set(i, { image: v[0] ?? "", images: v.slice(1) })}
+                        enabled={uploadsEnabled} prefer="portrait" hint="The first photo is on top; with more than one, the site shows them as a stack that shuffles." />
+                    </div>
                     <label className="db-field">
                       <span className="db-label">Photo side</span>
                       <select value={c.side ?? "auto"} onChange={(e) => set(i, { side: e.target.value as StoryChapter["side"] })}>

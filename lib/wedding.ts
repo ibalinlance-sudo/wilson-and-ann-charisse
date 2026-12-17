@@ -74,12 +74,98 @@ export const defaultWedding = {
     title: "Save the Date",
   },
 
-  // Love story timeline (after the video). Each chapter: when, title, text and a photo. Edit in the dashboard.
+  // Love story timeline (after the video). Each chapter: year, title, subtitle, story and its photos. Edit in the dashboard.
   loveStory: {
-    eyebrow: "Our love story",
-    title: "In God’s Perfect Plan",
-    intro: "“I hold you in my heart, for we have shared God’s blessings.” — Philippians 1:7",
-    chapters: [] as StoryChapter[], // add the couple's chapters in the dashboard (Love Story); empty = section hidden
+    eyebrow: "2017 — 2027",
+    title: "Our Love Story",
+    intro: "From a simple hello to a lifetime of forever.",
+    chapters: [
+      {
+        "when": "2017",
+        "title": "Where It All Began",
+        "subtitle": "One little “Hi” that changed everything",
+        "text": "It all started with a simple “Hi” on Messenger. Little did we know that one small message would become the beginning of something beautiful. Soon came our first meeting, the first visit to each other's home, and our first local trip together. What seemed like an ordinary beginning slowly turned into a love story neither of us knew would last a lifetime.",
+        "image": "/loveStory/2017%20First%20house%20visit%20before%20bday%20%282%29.jpg",
+        "images": [
+          "/loveStory/2017%20First%20local%20travel%20in%20tagaytay%20%283%29.jpg"
+        ]
+      },
+      {
+        "when": "2018",
+        "title": "Making Memories Together",
+        "subtitle": "Baguio, Manila, Cavite — and every road in between",
+        "text": "Our story continued with more adventures and unforgettable memories. From the beautiful city of Baguio to the busy streets of Manila and Cavite, we explored museums, tourist attractions, and new places with colleagues and friends. Every journey brought new experiences, laughter, and moments that made us fall even deeper in love.",
+        "image": "/loveStory/2018%20celebrating%20wils%20bday%20in%20baguio%20%281%29.jpg",
+        "images": [
+          "/loveStory/2018%20wils%20bday%20%282%29.jpg",
+          "/loveStory/2018%20Patungan%20Beach%20Cavite%20%283%29.jpg",
+          "/loveStory/2018%20Patungan%20Beach%20%284%29.jpg",
+          "/loveStory/2018%20Musem%20%285%29.jpg"
+        ]
+      },
+      {
+        "when": "2019",
+        "title": "Dreams and Distance",
+        "subtitle": "A wedding that made us dream, a flight that tested us",
+        "text": "This was the year we attended Ann's cousin's wedding, a celebration that inspired us to start dreaming and planning for our own someday. But life had another chapter waiting for us. Ann moved to Dubai, and what once was a love shared side by side became a long-distance relationship. Suddenly, loving each other meant learning how to be strong even when miles stood between us.",
+        "image": "/loveStory/2019%20Ann%20Cousins%20Wedding%20%281%29.jpg",
+        "images": [
+          "/loveStory/2019%20Ann%20Cousins%20wedding%20%282%29.jpg",
+          "/loveStory/2019%20outing%20%283%29.jpg",
+          "/loveStory/2019%20%284%29.jpg"
+        ]
+      },
+      {
+        "when": "2020",
+        "title": "Love Across the Miles",
+        "subtitle": "Four hours apart, one heart on every call",
+        "text": "Distance became our greatest challenge, but video calls became our little window to each other's world. With a four-hour time difference, we learned to treasure every call, every message, and every moment we could spend together, even through a screen. It wasn't easy, but we held on, believing that distance could never measure the depth of our love.",
+        "image": "/loveStory/2020%20LDR%20thru%20vcall.jpg",
+        "images": []
+      },
+      {
+        "when": "2021",
+        "title": "A Chapter We Never Expected",
+        "subtitle": "Even apart, the memories stayed",
+        "text": "Not every love story follows a perfect path. Misunderstandings and challenges involving family and relatives eventually led us to part ways. It was a difficult chapter, one that taught us that love can be tested in ways we never imagined. Though our paths separated, the memories we shared remained part of our story.",
+        "image": "",
+        "images": []
+      },
+      {
+        "when": "2023",
+        "title": "A Reunion Worth Waiting For",
+        "subtitle": "A long-awaited welcome home at NAIA",
+        "text": "After years apart, a long-awaited homecoming finally came. Ann returned to the Philippines, and this time, we were reunited. Being there to welcome her at NAIA made the moment even more special. It was more than just a homecoming; it was a reminder that some moments and connections are simply too meaningful to forget.",
+        "image": "/loveStory/2023.jpg",
+        "images": []
+      },
+      {
+        "when": "2025",
+        "title": "A Promise for Forever",
+        "subtitle": "The day “someday” became a promise",
+        "text": "The second homecoming brought a new beginning and an even bigger milestone. Our engagement marked the start of turning the dreams we once shared into a promise for the future. What was once a conversation about someday getting married was finally becoming real. This time, we weren't just dreaming of forever; we were preparing to build it together.",
+        "image": "/loveStory/2025%20engagement%20%281%29.jpg",
+        "images": [
+          "/loveStory/2025%20outing%20%20%282%29.jpg"
+        ]
+      },
+      {
+        "when": "2026",
+        "title": "Preparing for Our Forever",
+        "subtitle": "Every detail, decided together",
+        "text": "On Ann's third homecoming from Dubai, another beautiful chapter began. This time, we welcomed not just another reunion, but the exciting journey of planning and preparing for our wedding. From imagining the details to making decisions together, every step brought us closer to the day we would finally say our vows.",
+        "image": "",
+        "images": []
+      },
+      {
+        "when": "2027",
+        "title": "The Beginning of Forever",
+        "subtitle": "From one “Hi” to “I do”",
+        "text": "And now, after years of memories, adventures, distance, challenges, reunions, and promises, our story brings us to this beautiful moment.\n\nFrom one simple “Hi” in 2017 to a lifetime commitment in 2027, we have learned that love is not always about having an easy journey. It is about choosing each other, growing together, and believing that every chapter has a purpose.\n\nToday, we invite you to be part of the next chapter of our story as we begin our greatest adventure yet:\nA lifetime of love, togetherness, and forever.\n\nWith love,\nWilson & Ann Charisse\nJanuary 5, 2027",
+        "image": "",
+        "images": []
+      }
+    ] as StoryChapter[], // edit in the dashboard (Love Story); empty = section hidden
   },
 
   // Order of the day (edit times in the dashboard)
@@ -294,10 +380,10 @@ export const defaultWedding = {
   snap: {
     eyebrow: "Snap & Share",
     title: "Capture the Moments",
-    intro: "Scan to open our invitation, share it with family and friends, and send us the photos you take on our day.",
+    intro: "Scan to open our invitation, and send us the photos you take on our day.",
     albumUrl: "",
     scan: true, // QR code + "Save QR"
-    share: true, // share buttons, copy link, hashtag
+    share: false, // share buttons, copy link, hashtag (turned off)
     uploads: true, // guests send their photos
   },
 
@@ -406,7 +492,10 @@ export type Hotel = { name: string; address: string; mapUrl: string; note?: stri
 export type Spot = { name: string; kind?: string; distance?: string; address?: string; note?: string; images: string[]; mapUrl?: string; credit?: string; creditUrl?: string; hidden?: boolean };
 /** One dropdown in the Dress Code section (Principal Sponsors, Guests, …). */
 export type DressGroup = { title: string; gentlemen: string; ladies: string; colors: string[]; note?: string; image?: string; hidden?: boolean };
-export type StoryChapter = { when: string; title: string; text: string; image: string; side?: "auto" | "left" | "right" };
+/** A love story chapter: image is its first photo, images any more (shown as a stack of prints). Blank lines split text into paragraphs. */
+export type StoryChapter = { when: string; title: string; subtitle?: string; text: string; image: string; images?: string[]; side?: "auto" | "left" | "right" };
+/** Every photo of a chapter, first one first. */
+export const chapterPhotos = (c: StoryChapter): string[] => [c.image, ...(c.images ?? [])].filter(Boolean);
 /** Which side a chapter's photo sits on: alternating, unless the chapter sets it. */
 export const photoSide = (c: StoryChapter, i: number): "left" | "right" =>
   c.side === "left" || c.side === "right" ? c.side : i % 2 ? "right" : "left";
