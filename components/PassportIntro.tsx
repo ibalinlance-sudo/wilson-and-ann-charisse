@@ -60,7 +60,8 @@ export default function PassportIntro({ stage, onOpen, onView }: { stage: Stage;
               </span>
               {/* the holders' signatures, written in */}
               <span className="ppb-sign" style={{ ["--n" as string]: 10 }}>
-                <span className="ppb-sign-names">{w.groom} &amp; {w.bride}</span>
+                {/* first names only ("Ann", not "Ann Charisse"), so the signature fits on its line */}
+                <span className="ppb-sign-names">{w.groom.trim().split(/\s+/)[0]} &amp; {w.bride.trim().split(/\s+/)[0]}</span>
                 <span className="ppb-k">Signature of Holders</span>
               </span>
               {/* bottom of the page: the entry stamp in its own corner (bottom left, clear of the text), the barcode beside it */}

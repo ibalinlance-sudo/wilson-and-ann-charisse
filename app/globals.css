@@ -3311,7 +3311,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .ppb-rows .ppb-field:nth-child(3), .ppb-rows .ppb-field:nth-child(4) { grid-column: 1 / -1; }
 /* signature line: the couple's names in script over a rule, like a signed passport (left half, clear of the stamp) */
 .ppb-sign { position: relative; display: block; width: 52%; margin: 2.6cqw 5cqw 0; padding-bottom: .8cqw; text-align: center; }
-.ppb-sign-names { display: block; font-family: var(--font-script); font-size: 6.6cqw; line-height: 1.1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-bottom: 1px solid rgba(90, 42, 32, .45); padding: 0 1cqw .4cqw; }
+.ppb-sign-names { display: block; font-family: var(--font-script); font-size: 6.2cqw; line-height: 1.1; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: clip; border-bottom: 1px solid rgba(90, 42, 32, .45); padding: 0 1cqw .4cqw; }
 .ppb-sign .ppb-k { margin-top: .9cqw; font-size: 1.9cqw; }
 .ppi .ppb-sign { opacity: 0; }
 .stage-opening .ppb-sign, .stage-rising .ppb-sign, .stage-ready .ppb-sign, .stage-leaving .ppb-sign { animation: ppbType .5s ease-out calc(.75s + var(--n) * .11s) both; }
