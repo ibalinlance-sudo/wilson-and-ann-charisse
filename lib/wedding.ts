@@ -43,7 +43,7 @@ export const defaultWedding = {
   },
 
   // Background music (loops after the envelope opens)
-  music: "/audio/All%20My%20Life%20(1979)%20Instrumental%20Cover%20America.mp3",
+  music: "/audio/The%20One%20-%20Kodaline%20(Acoustic%20Piano,%20Strings%20Cover)%20Duet%20by%20Matt%20Johnson%20and%20John%20Adams.mp3",
 
   // Ceremony at the parish church, reception at the hotel (components/Venues.tsx shows them as two venues).
   ceremony: {
